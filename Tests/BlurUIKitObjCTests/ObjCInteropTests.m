@@ -125,7 +125,9 @@
     XCTAssertEqualWithAccuracy(animation.duration, 0.45, 0.0001);
     [self assertTimingFunction:animation.timingFunction matches:CAMediaTimingFunction.blurEaseIn];
 
-    // A custom duration
+    // A custom duration. Until its transaction commits, an animation still counts as being at its
+    // starting radius, so set the radius directly first to end it and start from a known value.
+    view.blurRadius = 20.0;
     [view setBlurRadiusAnimated:10.0 duration:1.0];
     animation = (CABasicAnimation *)[view.layer animationForKey:animationKey];
     XCTAssertEqual(view.blurRadius, 10.0);
@@ -141,6 +143,7 @@
     XCTAssertEqual(animation.timingFunction, linear);
 
     // A nil timing function falls back to the automatic timing
+    view.blurRadius = 30.0;
     [view setBlurRadiusAnimated:0.0 duration:1.0 delay:0.0 timingFunction:nil];
     animation = (CABasicAnimation *)[view.layer animationForKey:animationKey];
     [self assertTimingFunction:animation.timingFunction matches:CAMediaTimingFunction.blurEaseOut];
