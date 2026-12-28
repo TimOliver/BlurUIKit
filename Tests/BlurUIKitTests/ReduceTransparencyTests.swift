@@ -167,7 +167,7 @@ final class ReduceTransparencyTests: XCTestCase {
 
     @MainActor
     private func installedFilterName(in blur: VariableBlurView) throws -> String? {
-        let backdrop = try XCTUnwrap(BlurFilterProvider.findSubview(in: try effectView(in: blur), containing: "backdrop"))
+        let backdrop = try XCTUnwrap(BlurFilterProvider.findBackdropView(in: try effectView(in: blur)))
         return (backdrop.layer.filters?.first as? NSObject)?.value(forKey: "name") as? String
     }
 

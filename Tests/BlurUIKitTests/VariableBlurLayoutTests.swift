@@ -107,7 +107,7 @@ final class VariableBlurLayoutTests: XCTestCase {
     @MainActor
     private func blurMask(in blur: VariableBlurView) throws -> CGImage {
         let effectView = try XCTUnwrap(blur.subviews.compactMap { $0 as? UIVisualEffectView }.first)
-        let backdrop = try XCTUnwrap(BlurFilterProvider.findSubview(in: effectView, containing: "backdrop"))
+        let backdrop = try XCTUnwrap(BlurFilterProvider.findBackdropView(in: effectView))
         let filter = try XCTUnwrap(backdrop.layer.filters?.first as? NSObject)
         let name = try XCTUnwrap(filter.value(forKey: "name") as? String)
         XCTAssertEqual(name, "variableBlur")

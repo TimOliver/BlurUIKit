@@ -78,7 +78,7 @@ private let blurEffectScaleKey = "scale"
 extension UIVisualEffectView {
     /// The view carrying the effect's filters, if UIKit built one.
     private var backdropView: UIView? {
-        BlurFilterProvider.findSubview(in: self, containing: "backdrop")
+        BlurFilterProvider.findBackdropView(in: self)
     }
 
     /// The views UIKit tints the blur with. Some materials use more than one.

@@ -189,7 +189,7 @@ final class ReflectionRenderingTests: XCTestCase {
         }
 
         let effect = try XCTUnwrap(blur.subviews.compactMap { $0 as? UIVisualEffectView }.first)
-        let backdrop = try XCTUnwrap(BlurFilterProvider.findSubview(in: effect, containing: "backdrop"))
+        let backdrop = try XCTUnwrap(BlurFilterProvider.findBackdropView(in: effect))
         let filter = try XCTUnwrap(backdrop.layer.filters?.first as? NSObject)
         XCTAssertEqual(filter.value(forKey: "name") as? String, "variableBlur")
         XCTAssertEqual(filter.value(forKey: "inputRadius") as? CGFloat, 0)

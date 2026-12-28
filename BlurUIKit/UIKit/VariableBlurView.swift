@@ -182,9 +182,14 @@ public class VariableBlurView: UIView {
         }
     }
 
-    /// Cached references to internal UIVisualEffectView subviews
+    /// Cached reference to the UIVisualEffectView subview that draws the blurred backdrop
     private weak var backdropView: UIView?
-    private weak var overlayView: UIView?
+
+    /// The other views UIKit builds its native material from. On iOS that is a single tint view,
+    /// while native visionOS apps get two tints and a second backdrop.
+    private var nativeMaterialViews: [UIView] {
+        blurEffectView.subviews.filter { $0 !== backdropView }
+    }
 
     /// The blur filter most recently installed on the backdrop, used to skip redundant rebuilds.
     /// Weak, so it clears itself if UIKit replaces the backdrop's filters and releases ours.
@@ -331,15 +336,15 @@ public class VariableBlurView: UIView {
         // stays flagged, so the filter is brought up to date once the blur is shown again.
         guard !blurEffectView.isHidden else { return }
         if backdropView?.superview !== blurEffectView {
-            backdropView = BlurFilterProvider.findSubview(in: blurEffectView, containing: "backdrop")
+            backdropView = BlurFilterProvider.findBackdropView(in: blurEffectView)
         }
-        if overlayView?.superview !== blurEffectView {
-            overlayView = BlurFilterProvider.findSubview(in: blurEffectView, containing: "subview")
-        }
-        // Keep the native material's tint until we can replace its blur. If UIKit restores
-        // its own filters, restore the tint too; an older custom filter can still stay visible
+        // Keep the rest of the native material until we can replace its blur. If UIKit restores
+        // its own filters, restore the material too; an older custom filter can still stay visible
         // when only its replacement failed. This also runs after generating a new mask.
-        defer { overlayView?.isHidden = isCustomBlurInstalled }
+        defer {
+            let hidesNativeMaterial = isCustomBlurInstalled
+            nativeMaterialViews.forEach { $0.isHidden = hidesNativeMaterial }
+        }
         guard let gradientMaskImage, let backdropView else { return }
 
         // Skip the rebuild if nothing changed and our filter is still the one installed.
@@ -607,11 +612,12 @@ extension VariableBlurView {
 // MARK: Objective-C
 
 // Objective-C versions of the API built on Swift enums with associated values, which Objective-C
-// can't represent. They're obsoleted in Swift, so Swift code only ever sees the enum-based API.
+// can't represent. The properties are obsoleted in Swift, so Swift code uses the enum-based API.
+// The types can't be obsoleted as well: Swift 6.2 (Xcode 26) rejects any use of an obsoleted
+// type, even from inside the obsoleted properties that need it.
 extension VariableBlurView {
 
-    /// An Objective-C representation of `GradientSizing`.
-    @available(swift, obsoleted: 1, message: "Use VariableBlurView.GradientSizing")
+    /// An Objective-C representation of `GradientSizing`. Swift code should use `GradientSizing` directly.
     @objc(VariableBlurViewGradientSizing)
     public final class ObjCGradientSizing: NSObject {
         let sizing: GradientSizing
@@ -655,8 +661,7 @@ extension VariableBlurView {
         }
     }
 
-    /// An Objective-C representation of `DimmingAlpha`.
-    @available(swift, obsoleted: 1, message: "Use VariableBlurView.DimmingAlpha")
+    /// An Objective-C representation of `DimmingAlpha`. Swift code should use `DimmingAlpha` directly.
     @objc(VariableBlurViewDimmingAlpha)
     public final class ObjCDimmingAlpha: NSObject {
         let dimmingAlpha: DimmingAlpha

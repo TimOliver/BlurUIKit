@@ -62,7 +62,7 @@ import UIKit
     /// The factory captures only the class and selector, not the temporary view or its filter.
     private static func discoverFilterFactory() -> FilterFactory? {
         let blurView = UIVisualEffectView(effect: UIBlurEffect(style: .regular))
-        guard let backdropView = findSubview(in: blurView, containing: "backdrop"),
+        guard let backdropView = findBackdropView(in: blurView),
               let filter = backdropView.layer.filters?.first as? NSObject else {
             return nil
         }
@@ -74,6 +74,13 @@ import UIKit
         return { name in
             (filterClass as AnyObject).perform(selector, with: name)?.takeUnretainedValue() as? NSObject
         }
+    }
+
+    /// Finds the view that draws an effect view's blurred backdrop, and so should carry its filters.
+    /// iOS builds a single backdrop. Native visionOS apps get two: the first only captures what is
+    /// behind the view without drawing it, and the last one draws the result.
+    static func findBackdropView(in effectView: UIVisualEffectView) -> UIView? {
+        effectView.subviews.last { NSStringFromClass(type(of: $0)).lowercased().contains("backdrop") }
     }
 
     /// Finds the first subview whose class name contains the given string, ignoring case.

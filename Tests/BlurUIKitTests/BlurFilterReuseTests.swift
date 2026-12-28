@@ -80,7 +80,7 @@ final class BlurFilterReuseTests: XCTestCase {
     @MainActor
     private func backdropView(in blur: VariableBlurView) throws -> UIView {
         let effectView = try XCTUnwrap(blur.subviews.compactMap { $0 as? UIVisualEffectView }.first)
-        return try XCTUnwrap(BlurFilterProvider.findSubview(in: effectView, containing: "backdrop"))
+        return try XCTUnwrap(BlurFilterProvider.findBackdropView(in: effectView))
     }
 
     @MainActor

@@ -217,7 +217,7 @@ final class VisualEffectViewBlurTests: XCTestCase {
 
     @MainActor
     private func backdropLayer(of effectView: UIVisualEffectView) throws -> CALayer {
-        try XCTUnwrap(BlurFilterProvider.findSubview(in: effectView, containing: "backdrop")).layer
+        try XCTUnwrap(BlurFilterProvider.findBackdropView(in: effectView)).layer
     }
 
     @MainActor

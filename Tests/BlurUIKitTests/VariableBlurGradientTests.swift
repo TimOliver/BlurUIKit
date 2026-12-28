@@ -400,7 +400,7 @@ final class VariableBlurGradientTests: XCTestCase {
 
     @MainActor
     private func filter(_ blur: VariableBlurView) throws -> NSObject {
-        let backdrop = try XCTUnwrap(BlurFilterProvider.findSubview(in: effectView(blur), containing: "backdrop"))
+        let backdrop = try XCTUnwrap(BlurFilterProvider.findBackdropView(in: effectView(blur)))
         return try XCTUnwrap(backdrop.layer.filters?.first as? NSObject)
     }
 
