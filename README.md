@@ -2,10 +2,10 @@
 
 <img src="https://raw.githubusercontent.com/TimOliver/BlurUIKit/main/screenshot.webp" width="500" align="right" alt="BlurUIKit" />
 
-![Version](https://img.shields.io/cocoapods/v/BlurUIKit.svg?style=flat)
+[![Version](https://img.shields.io/github/v/tag/TimOliver/BlurUIKit?style=flat&label=version)](https://github.com/TimOliver/BlurUIKit/tags)
 [![SwiftPM compatible](https://img.shields.io/badge/SwiftPM-compatible-4BC51D.svg?style=flat)](https://swift.org/package-manager/)
 [![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/TimOliver/BlurUIKit/main/LICENSE)
-![Platform](https://img.shields.io/cocoapods/p/BlurUIKit.svg?style=flat)
+![Platform](https://img.shields.io/badge/platform-iOS-lightgrey.svg?style=flat)
 
 `BlurUIKit` is an open source UI framework that exposes more of the dynamic blur capabilities of UIKit in an App Store safe way. Namely, it exposes the 'progressive blur' effect Apple has started using in system apps where underlaying content gets progressively more blurry along a gradient pattern. It also exposes the ability to apply gaussian blurs directly to live `UIView` objects, useful for dynamic blur-fade transitions.
 
@@ -125,18 +125,6 @@ UIView.animate(withDuration: 0.5) {
   <summary><strong>Manual Installation</strong></summary>
 
 Copy the contents of the `BlurUIKit` folder to your app's project folder.
-</details>
-
-<details>
-  <summary><strong>CocoaPods</strong></summary>
-
-```ruby
-# UIKit only (default)
-pod 'BlurUIKit'
-
-# Include SwiftUI support
-pod 'BlurUIKit/SwiftUI'
-```
 </details>
 
 <details>

@@ -54,7 +54,6 @@
 /* Begin PBXFileReference section */
 		13005B0856582148927C533B /* VariableBlurGradientTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VariableBlurGradientTests.swift; sourceTree = "<group>"; };
 		1AF59D77D3945E20010F2E80 /* ReflectionBlurViewTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ReflectionBlurViewTests.swift; sourceTree = "<group>"; };
-		226E9CBC2D25388F007EFE4D /* BlurUIKit.podspec */ = {isa = PBXFileReference; lastKnownFileType = text; path = BlurUIKit.podspec; sourceTree = "<group>"; };
 		226E9CBE2D253B16007EFE4D /* Package.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
 		2278AEB13070B93300748C72 /* ReflectionBlurView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReflectionBlurView.swift; sourceTree = "<group>"; };
 		2278AEB33070BCDC00748C72 /* BlurReplicatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlurReplicatorView.swift; sourceTree = "<group>"; };
@@ -146,7 +145,6 @@
 				229642C42C1E8768003C04C5 /* BlurUIKitExample */,
 				22F9D8662D162106007E1386 /* LICENSE */,
 				22F9D8672D162106007E1386 /* README.md */,
-				226E9CBC2D25388F007EFE4D /* BlurUIKit.podspec */,
 				226E9CBE2D253B16007EFE4D /* Package.swift */,
 				229642C32C1E8768003C04C5 /* Products */,
 				01D9D8F5A02929BD3F8C4757 /* Tests */,
